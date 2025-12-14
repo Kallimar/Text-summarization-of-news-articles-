@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hybrid News Summarizer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container glass">
+    <h1> Hybrid News Summarizer</h1>
+    <p class="subtitle">Summarize any article using Extractive or Abstractive Hybrid AI</p>
+
+    <form method="POST" action="/summarize">
+        <label>Enter Article</label>
+        <textarea name="article" placeholder="Paste article text here..." required>{{ article if article else "" }}</textarea>
+
+        <label>Choose Model Type</label>
+        <select name="mode">
+            <option value="extractive" {% if mode == "extractive" %}selected{% endif %}>Extractive Hybrid</option>
+            <option value="abstractive" {% if mode == "abstractive" %}selected{% endif %}>Abstractive Hybrid</option>
+        </select>
+
+        <button type="submit" class="btn"> Generate Summary</button>
+    </form>
+
+    {% if summary %}
+    <div class="output glass">
+        <h2> Generated Summary</h2>
+        <p>{{ summary }}</p>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+</div>
+
+
+</body>
+</html>
